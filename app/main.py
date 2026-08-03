@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api import chat
+from app.api import chat, documents
 
 app = FastAPI(
     title="RAG Document Chatbot",
@@ -9,6 +9,7 @@ app = FastAPI(
 )
 
 app.include_router(chat.router)
+app.include_router(documents.router)
 
 
 @app.get("/health")
